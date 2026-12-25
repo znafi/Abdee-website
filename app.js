@@ -33,10 +33,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)'), quiet = () => stil
 // ---------- one clip per swipe ----------
 const story = $('story'), stage = $('stage'), nav = $('nav'), LAST = STAGES.length - 1;
 $('clips').innerHTML = STAGES.map(s => `<div class="clip" style="--at:${s[7]}"><picture>${s[5] ? `<source media="(max-aspect-ratio:1/1)" srcset="${PIC}videos/${s[5]}.jpeg${Q}1080">` : ''}<img src="${PIC}videos/${s[3]}.jpeg${Q}1900" alt=""></picture><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div>`).join('');
-$('says').innerHTML = STAGES.map((s, i) => { const h = i ? 'h2' : 'h1'; return `<div class="say"><${h}>${s[1].join('<br>')}</${h}><p>${s[2]}</p>${i ? '' : '<div class="row"><a class="btn" href="#quote">Get a quote</a><a href="#work">See the work</a></div>'}</div>`; }).join('');
+$('says').innerHTML = STAGES.map((s, i) => { const h = i ? 'h2' : 'h1'; return `<div class="say"><${h}>${s[1].join('<br>')}</${h}><p>${s[2]}</p>${i ? '' : '<div class="row"><a class="btn" href="#quote">Get a quote</a></div>'}</div>`; }).join('');
 $('ticks').innerHTML = STAGES.map(s => `<button aria-label="${s[0]}">${s[0]}</button>`).join('');
 const clips = [...document.querySelectorAll('.clip')], says = [...document.querySelectorAll('.say')], ticks = [...$('ticks').children];
 let now = -1, seen = true;
+// The clips play through by themselves, 4.5 s each (set in the CSS as "fill"). A swipe moves on early, a touch or the pause button holds.
+// It runs once: after the last clip, or once someone scrolls past, it stops for good.
+let over = false; const auto = on => { if (!on) over = true; stage.classList.toggle('auto', !over); stage.classList.toggle('over', over); };
+const hold = () => stage.classList.toggle('hold', touching || !seen || document.hidden || stage.classList.contains('paused'));
+let touching = false;
 const clipFor = i => FROM + (innerWidth <= innerHeight && STAGES[i][6] ? STAGES[i][6] : STAGES[i][4]);
 const load = i => { const v = clips[i]?.lastElementChild; if (!v || quiet()) return; const u = clipFor(i); if (v.getAttribute('src') !== u) { v.classList.remove('live'); v.preload = 'auto'; v.src = u; } return v; };
 clips.forEach(c => { const v = c.lastElementChild; v.muted = true; v.addEventListener('playing', () => v.classList.add('live')); });
@@ -48,17 +53,20 @@ function play() {
   });
   if (seen) load(now + 1);
 }
-function show(i) { if (i === now) return; now = i; [clips, says, ticks].forEach(l => l.forEach((e, k) => e.classList.toggle('on', k === i))); says.forEach((e, k) => e.inert = k !== i); ticks.forEach((e, k) => k === i ? e.setAttribute('aria-current', 'step') : e.removeAttribute('aria-current')); play(); }
+function show(i) { if (i === now) return; now = i; [clips, says, ticks].forEach(l => l.forEach((e, k) => e.classList.toggle('on', k === i))); ticks.forEach((e, k) => e.classList.toggle('done', k < i)); $('next').lastElementChild.textContent = i < LAST ? 'Next: ' + STAGES[i + 1][0].toLowerCase() : 'Next: our work'; if (i === LAST) auto(false); says.forEach((e, k) => e.inert = k !== i); ticks.forEach((e, k) => k === i ? e.setAttribute('aria-current', 'step') : e.removeAttribute('aria-current')); play(); }
 const stepH = () => (story.offsetHeight - stage.offsetHeight) / LAST;
 const go = i => scrollTo({ top: story.offsetTop + clamp(i, 0, LAST) * stepH(), behavior: still.matches ? 'auto' : 'smooth' });
 ticks.forEach((b, i) => b.onclick = () => go(i));
 // Below the clips the page scrolls normally. Coming back up, it settles onto the nearest clip and one-per-swipe resumes.
-let free = false, touching = false, idle = 0; const setFree = f => { free = f; document.documentElement.classList.toggle('free', f); };
+let free = false, idle = 0; const setFree = f => { free = f; if (f) auto(false); document.documentElement.classList.toggle('free', f); };
 const settle = () => { if (!free || touching) return; const r = story.getBoundingClientRect(); if (r.bottom <= 2) return; if (r.bottom < innerHeight * .1) return $('rest').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); const i = clamp(Math.round(-r.top / stepH()), 0, LAST); if (Math.abs(-r.top - i * stepH()) < 3) setFree(false); else go(i); };
-addEventListener('touchstart', () => touching = true, { passive: true }); for (const t of ['touchend', 'touchcancel']) addEventListener(t, () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
-const read = () => { const r = story.getBoundingClientRect(); show(clamp(Math.round(-r.top / stepH()), 0, LAST)); nav.classList.toggle('solid', r.bottom < 60); if (!free && r.bottom <= 2) setFree(true); const s = r.bottom > innerHeight * .15; if (s !== seen) { seen = s; play(); } };
+addEventListener('touchstart', () => { touching = true; hold(); }, { passive: true }); for (const t of ['touchend', 'touchcancel']) addEventListener(t, () => { touching = false; hold(); clearTimeout(idle); idle = setTimeout(settle, 140); }, { passive: true });
+const read = () => { const r = story.getBoundingClientRect(); show(clamp(Math.round(-r.top / stepH()), 0, LAST)); nav.classList.toggle('solid', r.bottom < 60); if (!free && r.bottom <= 2) setFree(true); const s = r.bottom > innerHeight * .15; if (s !== seen) { seen = s; hold(); play(); } };
 let queued = 0; addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(settle, 140); queued ||= requestAnimationFrame(() => { queued = 0; read(); }); }, { passive: true });
-addEventListener('resize', () => { read(); play(); }); document.addEventListener('visibilitychange', play); still.addEventListener('change', play);
+addEventListener('resize', () => { read(); play(); }); document.addEventListener('visibilitychange', () => { hold(); play(); }); still.addEventListener('change', play);
+const forward = () => now === LAST ? $('rest').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }) : go(now + 1);
+$('next').onclick = forward; $('ticks').addEventListener('animationend', () => { if (!over && now < LAST) go(now + 1); });
+$('hold').onclick = () => { const p = stage.classList.toggle('paused'); $('hold').setAttribute('aria-label', p ? 'Play' : 'Pause'); hold(); };
 // mouse wheel and trackpad: one scroll, one clip
 let fired = 0, lastWheel = 0;
 stage.addEventListener('wheel', e => {
@@ -70,7 +78,7 @@ stage.addEventListener('wheel', e => {
 // sideways swipes work too
 let sx = 0, sy = 0; stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
 stage.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6) { if (dx < 0 && now === LAST) $('rest').scrollIntoView({ behavior: 'smooth' }); else go(now + (dx < 0 ? 1 : -1)); } }, { passive: true });
-read();
+auto(true); read();
 
 // ---------- photos ----------
 $('grid').innerHTML = PHOTOS.map(p => `<button aria-label="${p[1]}"><img src="${photo(p[0], 1200)}" srcset="${photo(p[0], 800)} 800w, ${photo(p[0], 1600)} 1600w" sizes="(min-width:900px) 60vw, 100vw" alt="${p[2]}" loading="lazy"></button>`).join('');
