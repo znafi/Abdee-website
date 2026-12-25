@@ -37,10 +37,10 @@ $('says').innerHTML = STAGES.map((s, i) => { const h = i ? 'h2' : 'h1'; return `
 $('ticks').innerHTML = STAGES.map(s => `<button aria-label="${s[0]}">${s[0]}</button>`).join('');
 const clips = [...document.querySelectorAll('.clip')], says = [...document.querySelectorAll('.say')], ticks = [...$('ticks').children];
 let now = -1, seen = true;
-// The clips play through by themselves, 4.5 s each (set in the CSS as "fill"). A swipe moves on early, a touch or the pause button holds.
+// The clips play through by themselves, 4.5 s each (set in the CSS as "fill"). A swipe moves on early, a touch holds.
 // It runs once: after the last clip, or once someone scrolls past, it stops for good.
-let over = false; const auto = on => { if (!on) over = true; stage.classList.toggle('auto', !over); stage.classList.toggle('over', over); };
-const hold = () => stage.classList.toggle('hold', touching || !seen || document.hidden || stage.classList.contains('paused'));
+let over = false; const auto = on => { if (!on) over = true; stage.classList.toggle('auto', !over); };
+const hold = () => stage.classList.toggle('hold', touching || !seen || document.hidden);
 let touching = false;
 const clipFor = i => FROM + (innerWidth <= innerHeight && STAGES[i][6] ? STAGES[i][6] : STAGES[i][4]);
 const load = i => { const v = clips[i]?.lastElementChild; if (!v || quiet()) return; const u = clipFor(i); if (v.getAttribute('src') !== u) { v.classList.remove('live'); v.preload = 'auto'; v.src = u; } return v; };
@@ -66,7 +66,6 @@ let queued = 0; addEventListener('scroll', () => { clearTimeout(idle); idle = se
 addEventListener('resize', () => { read(); play(); }); document.addEventListener('visibilitychange', () => { hold(); play(); }); still.addEventListener('change', play);
 const forward = () => now === LAST ? $('rest').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }) : go(now + 1);
 $('next').onclick = forward; $('ticks').addEventListener('animationend', () => { if (!over && now < LAST) go(now + 1); });
-$('hold').onclick = () => { const p = stage.classList.toggle('paused'); $('hold').setAttribute('aria-label', p ? 'Play' : 'Pause'); hold(); };
 // mouse wheel and trackpad: one scroll, one clip
 let fired = 0, lastWheel = 0;
 stage.addEventListener('wheel', e => {

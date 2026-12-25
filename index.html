@@ -25,7 +25,7 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;transition:opacity .2s}
 .btn:active{opacity:.7}@media(hover:hover){.btn:hover{opacity:.82}}
 @media(min-width:900px){:root{--gut:max(4vw,40px)}}
-@media (prefers-reduced-motion:reduce){#hold{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -61,7 +61,6 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .on-row{position:absolute;left:var(--gut);right:calc(var(--gut) - 14px);bottom:46px;display:flex;align-items:center;justify-content:space-between;pointer-events:auto}
 .on-row button{border:0;background:none;padding:0;min-height:48px;display:flex;align-items:center;gap:12px;font-weight:500}
 #next svg{width:44px;height:44px}#next path{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{transform:translateY(3px)}}
-#hold{width:44px;justify-content:center}#hold svg{width:14px}#hold .pl,.stage.paused #hold .pa,.stage.over #hold{display:none}.stage.paused #hold .pl{display:block}
 .ticks button{position:relative;flex:1;height:44px;padding:0;border:0;background:none;font-size:0}
 .ticks button::after{content:"";position:absolute;left:0;top:21px;width:100%;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
 .ticks .done::after,.ticks .on::after{transform:none}
@@ -77,7 +76,7 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 <main id="top">
 <section class="story" id="story" aria-label="From dirt to done">
   <i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i>
-  <div class="stage" id="stage"><div id="clips"></div><div class="safe"><div id="says"></div><div class="on-row"><button id="next"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="M22 13v18M14.5 23.5 22 31l7.5-7.5"/></svg><span></span></button><button id="hold" aria-label="Pause"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="pa" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="pl" d="M4 2l10 6-10 6z"/></svg></button></div><div class="ticks" id="ticks"></div></div></div>
+  <div class="stage" id="stage"><div id="clips"></div><div class="safe"><div id="says"></div><div class="on-row"><button id="next"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="M22 13v18M14.5 23.5 22 31l7.5-7.5"/></svg><span></span></button></div><div class="ticks" id="ticks"></div></div></div>
 </section>
 
 <style>
