@@ -28,6 +28,6 @@ The site is one page with tabs (`#about`, `#services`, `#projects`, `#contact`).
 ## Before launch
 
 - The landing clips and the snow removal clip under Services are free stock from [Pexels](https://www.pexels.com/license/). The other service clips and all photos are M.A.E's own work.
-- Confirm the About text, the services, the list of towns and the answers in `FAQ`. Add a phone number and email.
+- Confirm the About text, the services, the list of towns and the answers in `FAQ`. Add an email.
 - The quote form writes a message for the customer to paste into Instagram. It does not send anything by itself.
 - Remove `<meta name="robots" content="noindex">` from `index.html` so Google can list the site.

@@ -122,7 +122,7 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 @media(min-width:900px){.jobs{grid-template-columns:repeat(3,1fr);margin-top:64px}.two{display:grid;grid-template-columns:5fr 6fr;gap:8vw}.towns{margin:0}}
 </style>
 <div class="page" id="about" hidden>
-<section class="sec intro"><h1>One company for the whole job.</h1><p>M.A.E Contracting and Development Ltd. is based in Edmonton. We dig the site, pour the concrete, build, landscape, and come back when it snows. You deal with the same company from start to finish.</p><img class="wide-pic" id="about-pic" alt=""></section>
+<section class="sec intro"><h1>One company for the whole job.</h1><p>M.A.E Contracting and Development Ltd. is based in Edmonton. We dig the site, pour the concrete, build, landscape, and come back when it snows. You deal with the same company from start to finish.</p><p>We’ve been doing this for 4 years, and we’re insured.</p><img class="wide-pic" id="about-pic" alt=""></section>
 <section class="sec two"><h2>Where we work</h2><ul class="towns"><li>Edmonton</li><li>St. Albert</li><li>Sherwood Park</li><li>Spruce Grove</li><li>Stony Plain</li><li>Leduc</li><li>Beaumont</li><li>Fort Saskatchewan</li></ul></section>
 </div>
 
@@ -166,6 +166,8 @@ details p{padding:0 30px 26px 0;color:#444}#faq{margin-top:24px}
 .end .sec{padding-bottom:70px}
 .band{margin-top:110px;background:#151515;color:#fff;position:relative}.band .sec{padding-top:72px;padding-bottom:72px;display:grid;gap:28px}.band .btn{background:#fff;color:var(--ink)}
 @media(min-width:760px){.band{margin-top:150px}.band .sec{grid-template-columns:1fr auto;align-items:center;padding-top:96px;padding-bottom:96px}}
+.end .tel{margin-top:26px;font-size:clamp(30px,8.4vw,44px);font-weight:500;letter-spacing:-.02em;line-height:1.2}.tel a{display:inline-flex;min-height:48px;align-items:center;text-decoration:none;border-bottom:2px solid #6d6d6d;white-space:nowrap}
+.reach{display:grid;gap:10px}.call{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:19px;white-space:nowrap}@media(min-width:760px){.reach{display:flex;flex-direction:row-reverse;gap:32px}}
 .end .lede{margin-top:14px;color:#b5b5b5}
 form{display:grid;gap:26px;margin-top:40px}
 form label{display:grid;gap:2px;color:#b5b5b5;font-size:16px}
@@ -178,7 +180,7 @@ footer{position:relative;background:#151515;border-top:1px solid #333;padding:26
 @media(min-width:900px){.end .sec{padding-bottom:120px;display:grid;grid-template-columns:5fr 6fr;gap:8vw}form{margin:0;grid-template-columns:1fr 1fr;gap:34px 28px}form .full{grid-column:1/-1}.end .btn{width:auto}footer span{flex:1}footer{align-items:center}}
 </style>
 <div class="page end" id="contact" hidden><section class="sec">
-  <div><h1>Tell us about the job.</h1><p class="lede">Or message <a href="https://www.instagram.com/m.a.e_contracting/" target="_blank" rel="noopener">@m.a.e_contracting</a> on Instagram.</p></div>
+  <div><h1>Tell us about the job.</h1><p class="tel"><a href="tel:+15879389081">587-938-9081</a></p><p class="lede">Call, fill in the form, or message <a href="https://www.instagram.com/m.a.e_contracting/" target="_blank" rel="noopener">@m.a.e_contracting</a> on Instagram.</p></div>
   <form id="form" novalidate>
     <label for="q-name">Name<input type="text" id="q-name" autocomplete="name" enterkeyhint="next"></label>
     <label for="q-phone">Phone<input type="tel" id="q-phone" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
@@ -189,8 +191,8 @@ footer{position:relative;background:#151515;border-top:1px solid #333;padding:26
     <div class="sent full" id="sent" hidden role="status"><strong id="sent-h"></strong><pre id="sent-t"></pre><div><a class="btn" href="https://ig.me/m/m.a.e_contracting" target="_blank" rel="noopener">Open Instagram messages</a></div></div>
   </form></section></div>
 </main>
-<div class="band" id="band"><section class="sec"><h2>Tell us about the job.</h2><a class="btn" href="#contact">Get a quote</a></section></div>
-<footer><span>M.A.E Contracting and Development Ltd., Edmonton</span><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact Us</a></footer>
+<div class="band" id="band"><section class="sec"><h2>Tell us about the job.</h2><div class="reach"><a class="btn" href="#contact">Get a quote</a><a class="call" href="tel:+15879389081">587-938-9081</a></div></section></div>
+<footer><span>M.A.E Contracting and Development Ltd., Edmonton</span><a href="tel:+15879389081">587-938-9081</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact Us</a></footer>
 <script src="app.js"></script>
 </body>
 </html>
