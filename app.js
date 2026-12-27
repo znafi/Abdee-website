@@ -1,19 +1,18 @@
 /* Edit the site here: the clips, photos and questions are plain lists. */
 {
-// name, heading lines, sentence, still, clip (0 = the photo drifts slowly instead), where to centre the crop.
-// 'media/…' is M.A.E's own work. The first and last clips are still stock footage from Pexels.
+// The landing clips: stock footage from Pexels.
+// name, heading lines, sentence, still + clip for wide screens, still + clip for phones, where to centre the crop
+const FROM = 'https://videos.pexels.com/video-files/';
 const PIC = 'https://images.pexels.com/', Q = '?auto=compress&cs=tinysrgb&w=';
-const STOCK = 'https://videos.pexels.com/video-files/', own = x => x.startsWith('media/');
 const STAGES = [
-  ['Home', ['Your project.', 'Our work.', 'Built to last.'], 'Concrete and construction in Edmonton.', '8263308/aerial-video-drone-video-house-new-home-8263308', '8263308/8263308-hd_1920_1080_24fps.mp4', '22% 50%'],
-  ['Site work', ['Site work'], 'Clearing, digging and grading, down to solid ground.', 'media/site.webp', 'media/site.mp4', '50% 40%'],
-  ['Foundations', ['Foundations', '& basements'], 'Footings, rebar, forms, then the pour.', 'media/foundation.webp', 'media/foundation.mp4', '50% 20%'],
-  ['Construction', ['Construction'], 'Up off the slab and closed in.', 'media/framing.webp', 'media/framing.mp4', '50% 30%'],
-  ['Driveways', ['Driveways'], 'Formed, poured and finished, with joints cut so it cracks where it should.', 'media/stone-drive.webp', 0, '52% 40%'],
-  ['Landscaping', ['Landscaping'], 'Sod, beds, trees and walkways.', 'media/front-garden.webp', 0, '62% 50%'],
-  ['Snow removal', ['Snow removal'], 'Then it snows, and we come back and clear it.', '29867925/pexels-photo-29867925', '29867925/12823182_720_1280_30fps.mp4', '60% 60%']
+  ['Home', ['Your project.', 'Our work.', 'Built to last.'], 'Concrete and construction in Edmonton.', '8263308/aerial-video-drone-video-house-new-home-8263308', '8263308/8263308-hd_1920_1080_24fps.mp4', 0, 0, '22% 50%'],
+  ['Site work', ['Site work'], 'Clearing, digging and grading, down to solid ground.', '7163091/pexels-photo-7163091', '7163091/7163091-hd_1920_1080_24fps.mp4', '31872573/pexels-photo-31872573', '31872573/13576653_720_1280_30fps.mp4', '50% 60%'],
+  ['Foundations', ['Foundations', '& basements'], 'Footings, rebar, forms, then the pour.', '10010480/pexels-photo-10010480', '10010480/10010480-hd_1920_864_30fps.mp4', '33407985/pexels-photo-33407985', '33407985/14221217_720_1280_30fps.mp4', '42% 60%'],
+  ['Construction', ['Construction'], 'Up off the slab and closed in.', '8829521/pexels-photo-8829521', '8829521/8829521-hd_2048_1080_25fps.mp4', '8829523/pexels-photo-8829523', '8829523/8829523-hd_720_1366_25fps.mp4', '60% 50%'],
+  ['Driveways', ['Driveways'], 'Formed, poured and finished, with joints cut so it cracks where it should.', '5072388/pexels-photo-5072388', '5072388/5072388-hd_1920_1080_30fps.mp4', 0, 0, '58% 50%'],
+  ['Landscaping', ['Landscaping'], 'Sod, beds, trees and walkways.', '4307515/house-4307515', '4307515/4307515-hd_1920_1080_30fps.mp4', 0, 0, '68% 50%'],
+  ['Snow removal', ['Snow removal'], 'Then it snows, and we come back and clear it.', '6807709/city-golden-sunset-heavy-machinery-heavy-snow-6807709', '6807709/6807709-hd_1920_1080_24fps.mp4', '29867925/pexels-photo-29867925', '29867925/12823182_720_1280_30fps.mp4', '72% 60%']
 ];
-const stillAt = (x, w) => own(x) ? x : `${PIC}videos/${x}.jpeg${Q}${w}`;
 // file in media/, title, description, where to centre the crop
 const PHOTOS = [
   ['stone-path', 'Stamped concrete path and exposed aggregate drive', 'Large stone house with a stamped concrete path curving to the front door', '50% 42%'],
@@ -23,11 +22,11 @@ const PHOTOS = [
   ['new-driveway', 'New driveway', 'Smooth new concrete driveway in front of a double garage', '50% 40%'],
   ['side-walk', 'Walk along the side of a home', 'New concrete walk between a white house and a cedar fence', '40% 50%'],
   ['slab', 'Slab inside a new build', 'Large fresh concrete floor inside a framed house', '50% 45%'],
-  ['stone-garage', 'Garage apron', 'Stamped concrete bands around exposed aggregate in front of a stone garage', '50% 60%'],
+  ['stone-garage', 'Driveway in front of the garage', 'Stamped concrete bands around exposed aggregate in front of a stone garage', '50% 60%'],
   ['front-walk', 'Front walk with steps', 'New concrete walk with wood forms leading to a set of steps', '50% 60%'],
   ['stone-drive', 'Path up to the house', 'Stamped concrete path and exposed aggregate drive leading to a stone house', '50% 40%']
 ];
-const photo = p => `<img src="media/${p[0]}.webp" srcset="media/${p[0]}-s.webp 800w, media/${p[0]}.webp 1500w" sizes="(min-width:900px) 60vw, 100vw" style="object-position:${p[3]}" alt="${p[2]}" loading="lazy">`;
+const photo = p => `<img src="media/${p[0]}.webp" srcset="media/${p[0]}-s.webp 800w, media/${p[0]}.webp 1500w" sizes="(min-width:900px) 45vw, 100vw" style="object-position:${p[3]}" alt="${p[2]}" loading="lazy">`;
 const SERVICES = ['Concrete work', 'Foundation or basement', 'Driveway', 'Landscaping', 'Site work', 'Snow removal', 'Something else'];
 const FAQ = [
   ['Can you pour concrete in winter?', 'Often, yes. Below about 5 °C, fresh concrete has to be kept from freezing with a warm mix, insulated blankets and sometimes a heated enclosure. If waiting for spring gets you a better slab for less, that’s worth knowing before you book.'],
@@ -37,8 +36,16 @@ const FAQ = [
   ['Do you take small jobs?', 'Yes. A set of steps, a walkway or one parking pad is welcome. So is a bigger project.']
 ];
 
-// one sentence for each service on the Services tab, in the same order as the clips
-const JOBS = ['', 'We clear, dig and level your lot so it’s ready to build on.', 'We pour the concrete base your building sits on.', 'We put up the frame, walls and roof.', 'We pour and finish your new concrete driveway.', 'We put in the grass, garden beds, trees and walkways.', 'When it snows, we clear your property.'];
+// The Services tab, with M.A.E's own clips and photos: name, sentence, picture, clip (0 = photo only), where to centre the crop.
+const JOBS = [
+  ['Site work', 'We clear, dig and level your lot so it’s ready to build on.', 'media/site.webp', 'media/site.mp4', '50% 40%'],
+  ['Foundations & basements', 'We pour the concrete base your building sits on.', 'media/foundation.webp', 'media/foundation.mp4', '50% 30%'],
+  ['Construction', 'We put up the frame, walls and roof.', 'media/framing.webp', 'media/framing.mp4', '50% 40%'],
+  ['Driveways', 'We pour and finish your new concrete driveway.', 'media/stone-drive.webp', 0, '50% 40%'],
+  ['Landscaping', 'We put in the grass, garden beds, trees and walkways.', 'media/front-garden.webp', 0, '60% 60%'],
+  // stock, until M.A.E has a snow clip of its own
+  ['Snow removal', 'When it snows, we clear your property.', `${PIC}videos/29867925/pexels-photo-29867925.jpeg${Q}900`, FROM + '29867925/12823182_720_1280_30fps.mp4', '60% 60%']
+];
 const TABS = { about: 'About Us', services: 'Services', projects: 'Projects', contact: 'Contact Us' };
 // older links and links to part of a tab
 const INSIDE = { calculator: 'services', questions: 'services', work: 'projects', quote: 'contact' };
@@ -48,7 +55,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)'), quiet = () => stil
 
 // ---------- one clip per swipe ----------
 const story = $('story'), stage = $('stage'), nav = $('nav'), LAST = STAGES.length - 1;
-$('clips').innerHTML = STAGES.map((s, i) => `<div class="clip${s[4] ? '' : ' drift'}" style="--at:${s[5]}"><img src="${stillAt(s[3], 1900)}" alt="" fetchpriority="${i ? 'low' : 'high'}"><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div>`).join('');
+$('clips').innerHTML = STAGES.map(s => `<div class="clip" style="--at:${s[7]}"><picture>${s[5] ? `<source media="(max-aspect-ratio:1/1)" srcset="${PIC}videos/${s[5]}.jpeg${Q}1080">` : ''}<img src="${PIC}videos/${s[3]}.jpeg${Q}1900" alt=""></picture><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div>`).join('');
 $('says').innerHTML = STAGES.map((s, i) => { const h = i ? 'h2' : 'h1'; return `<div class="say"><${h}>${s[1].join('<br>')}</${h}><p>${s[2]}</p>${i ? '' : '<div class="row"><a class="btn" href="#contact">Get a quote</a></div>'}</div>`; }).join('');
 $('ticks').innerHTML = STAGES.map(s => `<button aria-label="${s[0]}">${s[0]}</button>`).join('');
 const clips = [...document.querySelectorAll('.clip')], says = [...document.querySelectorAll('.say')], ticks = [...$('ticks').children];
@@ -58,8 +65,8 @@ let now = -1, seen = true, tab = '';
 let over = false; const auto = on => { if (!on) over = true; stage.classList.toggle('auto', !over); };
 const hold = () => stage.classList.toggle('hold', touching || !seen || document.hidden);
 let touching = false;
-const clipFor = i => own(STAGES[i][4]) ? STAGES[i][4] : STOCK + STAGES[i][4];
-const load = i => { const v = clips[i]?.lastElementChild; if (!v || !STAGES[i][4] || quiet()) return; const u = clipFor(i); if (v.getAttribute('src') !== u) { v.classList.remove('live'); v.preload = 'auto'; v.src = u; } return v; };
+const clipFor = i => FROM + (innerWidth <= innerHeight && STAGES[i][6] ? STAGES[i][6] : STAGES[i][4]);
+const load = i => { const v = clips[i]?.lastElementChild; if (!v || quiet()) return; const u = clipFor(i); if (v.getAttribute('src') !== u) { v.classList.remove('live'); v.preload = 'auto'; v.src = u; } return v; };
 clips.forEach(c => { const v = c.lastElementChild; v.muted = true; v.addEventListener('playing', () => v.classList.add('live')); });
 function play() {
   clips.forEach((c, i) => {
@@ -107,15 +114,19 @@ function route() {
   if (to === 'home') { if (!over) auto(true); read(); } else if (h !== to) $(h)?.scrollIntoView({ behavior: 'instant' });
   hold(); play();
 }
-$('jobs').innerHTML = STAGES.slice(1).map((s, i) => `<div><img src="${s[0] === 'Construction' ? 'media/framing-card.webp' : stillAt(s[3], 900)}" style="object-position:${{ Driveways: '50% 32%', Foundations: '50% 38%' }[s[0]] || s[5]}" alt="" loading="lazy"><h2>${s[1].join(' ')}</h2><p>${JOBS[i + 1]}</p></div>`).join('');
+$('jobs').innerHTML = JOBS.map(j => `<div><div class="shot" style="--at:${j[4]}"><img src="${j[2]}" alt="" loading="lazy">${j[3] ? `<video muted loop playsinline preload="none" data-src="${j[3]}" aria-hidden="true" tabindex="-1"></video>` : ''}</div><h2>${j[0]}</h2><p>${j[1]}</p></div>`).join('');
+// each clip loads and plays only while it is on screen
+const watch = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (!on) return v.pause(); if (quiet()) return; v.src ||= v.dataset.src; v.play().catch(() => {}); }), { threshold: .25 });
+$('jobs').querySelectorAll('video').forEach(v => { v.muted = true; v.addEventListener('playing', () => v.classList.add('live')); watch.observe(v); });
 $('about-pic').src = `media/${PHOTOS[0][0]}.webp`; $('about-pic').alt = PHOTOS[0][2];
 addEventListener('hashchange', route); nav.querySelector('.brand').onclick = e => { if (tab === 'home') { e.preventDefault(); setFree(false); scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); } };
 route();
 
 // ---------- photos ----------
-const tiles = l => l.map(p => `<button aria-label="${p[1]}">${photo(p)}</button>`).join(''); $('grid').innerHTML = tiles(PHOTOS); $('few').innerHTML = tiles(PHOTOS.slice(0, 4));
+const tiles = l => l.map(p => `<button aria-label="${p[1]}">${photo(p)}</button>`).join(''); $('all').innerHTML = PHOTOS.map(p => `<button aria-label="${p[1]}"><img src="media/${p[0]}-s.webp" style="object-position:${p[3]}" alt="" loading="lazy"></button>`).join('');
+$('grid').innerHTML = PHOTOS.map((p, i) => `<figure><button data-i="${i}" aria-label="Enlarge: ${p[1]}">${photo(p)}</button><figcaption>${p[1]}</figcaption></figure>`).join(''); $('few').innerHTML = tiles(PHOTOS.slice(0, 4));
 let at = 0; const box = $('box'), pic = i => { at = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[at]; $('box-img').src = `media/${p[0]}.webp`; $('box-img').alt = p[2]; $('box-t').textContent = p[1]; };
-for (const g of [$('grid'), $('few')]) [...g.children].forEach((b, i) => b.onclick = () => { pic(i); box.showModal(); });
+for (const g of [$('all'), $('grid'), $('few')]) g.querySelectorAll('button').forEach((b, i) => b.onclick = () => { pic(i); box.showModal(); });
 $('box-p').onclick = () => pic(at - 1); $('box-n').onclick = () => pic(at + 1); $('box-x').onclick = () => box.close();
 box.onkeydown = e => { if (e.key === 'ArrowRight') pic(at + 1); if (e.key === 'ArrowLeft') pic(at - 1); };
 let tx = 0; box.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true }); box.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 45) pic(at + (d < 0 ? 1 : -1)); }, { passive: true });

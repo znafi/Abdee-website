@@ -51,10 +51,7 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .clip{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .clip.on{opacity:1}
 .clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
-.drift img{transition:transform 0s .8s}.drift.on img{transform:scale(1.12);transition:transform 9s ease-out}
-/* Upright phone clips fill a phone; on a wide screen they stand at full height beside the text. */
-@media(min-aspect-ratio:1/1){.clip:not(:first-child){left:50%}}
-.clip{overflow:hidden}.clip video{opacity:0;transition:opacity .4s}.clip video.live{opacity:1}
+.clip video{opacity:0;transition:opacity .4s}.clip video.live{opacity:1}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 26%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 13%,rgba(0,0,0,0) 27%)}
 .safe{position:absolute;z-index:2;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}
 .say{position:absolute;left:var(--gut);right:var(--gut);bottom:114px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
@@ -114,7 +111,12 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .intro p{margin-top:22px;font-size:19px}
 .wide-pic{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:44px;background:#eee}
 .towns{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.towns li{padding:13px 0;border-top:1px solid var(--line)}
-.jobs{display:grid;gap:46px;margin-top:44px}.jobs img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee;border-radius:2px}
+/* Projects: every photo in one frame, then each one with its label */
+.all{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:28px;border-radius:2px;overflow:hidden}.all button,.labelled button{display:block;width:100%;padding:0;border:0;background:#eee;overflow:hidden}
+.all button{aspect-ratio:3/4}.all button:nth-child(1),.all button:nth-child(4){grid-column:span 2;grid-row:span 2}.all img,.labelled img{width:100%;height:100%;object-fit:cover}
+.labelled{display:grid;gap:36px;margin-top:64px}.labelled figure{margin:0}.labelled button{aspect-ratio:4/5;border-radius:2px}figcaption{margin-top:12px;font-weight:500;line-height:1.35}
+@media(min-width:600px){.labelled{grid-template-columns:1fr 1fr;gap:44px 20px}}@media(min-width:900px){.all{grid-template-columns:repeat(8,1fr);gap:4px;margin-top:44px}.labelled{gap:64px 28px;margin-top:110px}}
+.jobs{display:grid;gap:46px;margin-top:44px}.shot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee;border-radius:2px}.shot>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at)}.shot video{opacity:0;transition:opacity .4s}.shot video.live{opacity:1}
 .jobs h2{font-size:26px;margin-top:16px}.jobs p{margin-top:6px;color:var(--mid)}
 @media(min-width:760px){.page{padding-top:0}.page>.sec:first-of-type{padding-top:150px}.jobs{grid-template-columns:1fr 1fr;gap:56px 28px}.wide-pic{aspect-ratio:2/1;object-position:50% 34%}}
 @media(min-width:900px){.jobs{grid-template-columns:repeat(3,1fr);margin-top:64px}.two{display:grid;grid-template-columns:5fr 6fr;gap:8vw}.towns{margin:0}}
@@ -155,7 +157,7 @@ details p{padding:0 30px 26px 0;color:#444}#faq{margin-top:24px}
 </div>
 
 <div class="page" id="projects" hidden>
-<section class="sec"><h1>Projects</h1><div class="grid" id="grid"></div></section>
+<section class="sec"><h1>Projects</h1><div class="all" id="all"></div><div class="labelled" id="grid"></div></section>
 </div>
 <dialog id="box" aria-label="Photo"><img id="box-img" alt=""><div class="lb"><span id="box-t"></span><button id="box-p">Back</button><button id="box-n">Next</button><button id="box-x">Close</button></div></dialog>
 
