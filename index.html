@@ -6,16 +6,16 @@
 <meta name="description" content="Concrete, foundations, driveways, landscaping, site work and snow removal in Edmonton and surrounding areas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="M.A.E Contracting"><meta property="og:description" content="Concrete and construction in Edmonton."><meta property="og:image" content="https://images.pexels.com/videos/8263308/aerial-video-drone-video-house-new-home-8263308.jpeg?auto=compress&amp;w=1200&amp;h=630&amp;fit=crop">
+<meta property="og:title" content="M.A.E Contracting"><meta property="og:description" content="Concrete and construction in Edmonton."><meta property="og:image" content="https://mae-contracting.vercel.app/media/share.jpg">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://videos.pexels.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&amp;display=swap">
 <style>
 /* Mobile first. White, ink and one typeface; the footage brings the colour. */
 :root{color-scheme:light;--ink:#151515;--mid:#666;--line:#dededb;--gut:20px}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-snap-type:y mandatory;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
-html.free{scroll-snap-type:none}
+html.free{scroll-snap-type:none;scroll-padding-top:90px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
 h2{font-size:clamp(30px,8.4vw,52px)}
@@ -31,14 +31,17 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 <body>
 
 <style>
-.nav{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:32px;height:64px;padding:0 var(--gut);color:#fff;transition:background .3s,color .3s}
-.nav.solid{background:#fff;color:var(--ink)}
-.nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
-.brand{gap:10px;font-weight:500;letter-spacing:-.01em;margin-right:auto}.brand img{width:34px;height:34px;border-radius:50%}
-.nav .wide{display:none}
-@media(min-width:900px){.nav{height:76px}.nav .wide{display:flex}}
+/* Phones: logo on one line, tabs under it. Wide screens: one line. The logo is the way home. */
+.nav{position:fixed;z-index:10;inset:0 0 auto;padding:6px var(--gut) 0;color:#fff;transition:background .3s,color .3s}
+.nav.solid{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;white-space:nowrap}
+.brand{gap:10px;width:max-content;font-weight:500;letter-spacing:-.01em}.brand img{width:34px;height:34px;border-radius:50%}
+.nav nav{display:flex;justify-content:space-between;font-size:16px}
+.nav nav a{position:relative}.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.nav nav a[aria-current]::after{transform:none}@media(hover:hover){.nav nav a:hover::after{transform:none}}
+@media(min-width:760px){.nav{display:flex;align-items:center;justify-content:space-between;height:76px;padding-top:0}.nav nav{gap:36px;font-size:17px}}
 </style>
-<header class="nav" id="nav"><a class="brand" href="#top"><img src="logo.webp" alt="" width="34" height="34">M.A.E Contracting</a><a class="wide" href="#work">Work</a><a class="wide" href="#calculator">Calculator</a><a class="wide" href="#questions">Questions</a><a href="#quote">Get a quote</a></header>
+<header class="nav" id="nav"><a class="brand" href="#home"><img src="logo.webp" alt="" width="34" height="34">M.A.E Contracting</a><nav aria-label="Main"><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact Us</a></nav></header>
 
 <style>
 /* Seven snap points, one pinned screen: each swipe swaps the clip in place. */
@@ -48,8 +51,11 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .clip{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .clip.on{opacity:1}
 .clip img,.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 50%)}
-.clip video{opacity:0;transition:opacity .4s}.clip video.live{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 26%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 20%)}
+.drift img{transition:transform 0s .8s}.drift.on img{transform:scale(1.12);transition:transform 9s ease-out}
+/* Upright phone clips fill a phone; on a wide screen they stand at full height beside the text. */
+@media(min-aspect-ratio:1/1){.clip:not(:first-child){left:50%}}
+.clip{overflow:hidden}.clip video{opacity:0;transition:opacity .4s}.clip video.live{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.5) 26%,rgba(0,0,0,0) 58%),linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 13%,rgba(0,0,0,0) 27%)}
 .safe{position:absolute;z-index:2;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}
 .say{position:absolute;left:var(--gut);right:var(--gut);bottom:114px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .say.on{opacity:1;visibility:visible;transition:opacity .5s .2s,visibility 0s;pointer-events:auto}
@@ -73,7 +79,8 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
  .ticks button{flex:none;height:34px;font-size:16px;opacity:.66;transition:opacity .3s}.ticks button::before{display:none}.ticks button.on,.ticks button:hover{opacity:1}.ticks button::after{top:auto;bottom:3px;height:1px}.ticks .done::after{transform:scaleX(0)}
 }
 </style>
-<main id="top">
+<main>
+<div id="home">
 <section class="story" id="story" aria-label="From dirt to done">
   <i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i>
   <div class="stage" id="stage"><div id="clips"></div><div class="safe"><div id="says"></div><div class="on-row"><button id="next"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="22" cy="22" r="21"/><path d="M22 13v18M14.5 23.5 22 31l7.5-7.5"/></svg><span></span></button></div><div class="ticks" id="ticks"></div></div></div>
@@ -82,13 +89,13 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 <style>
 .rest{scroll-snap-align:start;background:#fff;position:relative}
 .sec{max-width:1440px;margin:auto;padding:88px var(--gut) 0}
-.lead h2{max-width:22ch}.lead p{margin-top:20px;color:var(--mid)}
+.lead{padding-top:150px}.lead h2{max-width:22ch}.more{margin-top:22px}.more a{display:inline-flex;min-height:44px;align-items:center;font-weight:500}.lead p{margin-top:20px;color:var(--mid)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
 .grid button{padding:0;border:0;background:#eee;aspect-ratio:4/5;overflow:hidden;border-radius:2px}
 .grid button:nth-child(3n+1){grid-column:1/-1;aspect-ratio:4/3}
 .grid img{width:100%;height:100%;object-fit:cover}
 .note{margin-top:12px;font-size:15px;color:var(--mid)}
-@media(min-width:900px){.sec{padding-top:150px}.grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;grid-auto-rows:clamp(260px,28vw,420px)}.grid button,.grid button:nth-child(3n+1){aspect-ratio:auto;grid-column:auto}.grid button:nth-child(1),.grid button:nth-child(7){grid-column:span 2}}
+@media(min-width:900px){.sec{padding-top:150px}.grid{grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;grid-auto-rows:clamp(260px,28vw,420px)}.grid button,.grid button:nth-child(3n+1){aspect-ratio:auto;grid-column:auto}.grid button:nth-child(1),.grid button:nth-child(7),.few button:nth-child(4){grid-column:span 2}}
 @media(hover:hover){.grid img{transition:opacity .25s}.grid button:hover img{opacity:.86}}
 #box{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink)}
 #box[open]{display:flex;flex-direction:column}
@@ -96,10 +103,26 @@ img,video{display:block}button{font:inherit;color:inherit;cursor:pointer;touch-a
 .lb{display:flex;align-items:center;gap:6px;padding:10px 8px 18px var(--gut)}.lb span{margin-right:auto}.lb button{min-width:48px;min-height:48px;padding:0 10px;border:0;background:none}
 </style>
 <div class="rest" id="rest">
-<section class="sec lead"><h2>From clearing the ground to clearing the snow, one company does the job.</h2><p>Small residential work or a bigger project. Edmonton, St. Albert, Sherwood Park, Spruce Grove, Stony Plain, Leduc, Beaumont and Fort Saskatchewan.</p></section>
+<section class="sec lead"><h2>From clearing the ground to clearing the snow, one company does the job.</h2><p>Small residential work or a bigger project, in Edmonton and the towns around it.</p></section>
+<section class="sec"><h2>Projects</h2><div class="grid few" id="few"></div><p class="more"><a href="#projects">See all projects</a></p></section>
+</div>
+</div>
 
-<section class="sec" id="work"><h2>Work</h2><div class="grid" id="grid"></div><p class="note">Sample photos and footage until M.A.E’s own are added.</p></section>
-<dialog id="box" aria-label="Photo"><img id="box-img" alt=""><div class="lb"><span id="box-t"></span><button id="box-p">Back</button><button id="box-n">Next</button><button id="box-x">Close</button></div></dialog>
+<style>
+.page{min-height:70vh;padding-top:64px}.page h1{font-size:clamp(38px,10.4vw,76px);max-width:16ch}
+.page>.sec:first-of-type{padding-top:84px}
+.intro p{margin-top:22px;font-size:19px}
+.wide-pic{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:44px;background:#eee}
+.towns{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.towns li{padding:13px 0;border-top:1px solid var(--line)}
+.jobs{display:grid;gap:46px;margin-top:44px}.jobs img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee;border-radius:2px}
+.jobs h2{font-size:26px;margin-top:16px}.jobs p{margin-top:6px;color:var(--mid)}
+@media(min-width:760px){.page{padding-top:0}.page>.sec:first-of-type{padding-top:150px}.jobs{grid-template-columns:1fr 1fr;gap:56px 28px}.wide-pic{aspect-ratio:2/1;object-position:50% 34%}}
+@media(min-width:900px){.jobs{grid-template-columns:repeat(3,1fr);margin-top:64px}.two{display:grid;grid-template-columns:5fr 6fr;gap:8vw}.towns{margin:0}}
+</style>
+<div class="page" id="about" hidden>
+<section class="sec intro"><h1>One company for the whole job.</h1><p>M.A.E Contracting and Development Ltd. is based in Edmonton. We dig the site, pour the concrete, build, landscape, and come back when it snows. You deal with the same company from start to finish.</p><img class="wide-pic" id="about-pic" alt=""></section>
+<section class="sec two"><h2>Where we work</h2><ul class="towns"><li>Edmonton</li><li>St. Albert</li><li>Sherwood Park</li><li>Spruce Grove</li><li>Stony Plain</li><li>Leduc</li><li>Beaumont</li><li>Fort Saskatchewan</li></ul></section>
+</div>
 
 <style>
 .calc{display:grid;gap:26px}
@@ -118,6 +141,8 @@ summary::-webkit-details-marker{display:none}summary svg{flex:none;width:16px;tr
 details p{padding:0 30px 26px 0;color:#444}#faq{margin-top:24px}
 @media(min-width:900px){.calc{grid-template-columns:5fr 6fr;gap:20px 8vw}.calc .view{grid-area:1/2/3/3;align-self:center}#iso{max-height:380px}.calc .btn{width:auto}.qs{display:grid;grid-template-columns:5fr 6fr;gap:8vw}#faq{margin:0}summary{font-size:21px;min-height:76px}}
 </style>
+<div class="page" id="services" hidden>
+<section class="sec"><h1>Services</h1><div class="jobs" id="jobs"></div></section>
 <section class="sec calc" id="calculator">
   <h2>How much concrete?</h2>
   <div class="view"><svg id="iso" viewBox="0 0 640 330" role="img" aria-label="Your slab, drawn to scale"></svg><div aria-live="polite"><div class="big" id="r-y"></div><p class="sum" id="r-s"></p></div></div>
@@ -126,12 +151,19 @@ details p{padding:0 30px 26px 0;color:#444}#faq{margin-top:24px}
     <label class="sl" for="c-t">Thickness<output id="o-t"></output><input type="range" id="c-t" min="4" max="10" step=".5" value="5"></label>
     <a class="btn" href="#quote" id="c-send">Add to my quote</a></div>
 </section>
-
 <section class="sec qs" id="questions"><h2>Questions</h2><div id="faq"></div></section>
+</div>
+
+<div class="page" id="projects" hidden>
+<section class="sec"><h1>Projects</h1><div class="grid" id="grid"></div></section>
+</div>
+<dialog id="box" aria-label="Photo"><img id="box-img" alt=""><div class="lb"><span id="box-t"></span><button id="box-p">Back</button><button id="box-n">Next</button><button id="box-x">Close</button></div></dialog>
 
 <style>
-.end{margin-top:110px;background:#151515;color:#fff}
-.end .sec{padding-top:80px;padding-bottom:70px}
+.end{background:#151515;color:#fff}
+.end .sec{padding-bottom:70px}
+.band{margin-top:110px;background:#151515;color:#fff;position:relative}.band .sec{padding-top:72px;padding-bottom:72px;display:grid;gap:28px}.band .btn{background:#fff;color:var(--ink)}
+@media(min-width:760px){.band{margin-top:150px}.band .sec{grid-template-columns:1fr auto;align-items:center;padding-top:96px;padding-bottom:96px}}
 .end .lede{margin-top:14px;color:#b5b5b5}
 form{display:grid;gap:26px;margin-top:40px}
 form label{display:grid;gap:2px;color:#b5b5b5;font-size:16px}
@@ -140,11 +172,11 @@ form label{display:grid;gap:2px;color:#b5b5b5;font-size:16px}
 .end input:focus,.end textarea:focus,.end select:focus{outline:0;border-color:#fff;box-shadow:0 1px 0 #fff}
 .end textarea{resize:vertical;min-height:96px}.end .btn{background:#fff;color:var(--ink);width:100%}
 .sent{border-top:1px solid #6d6d6d;padding-top:22px;display:grid;gap:16px}.sent[hidden]{display:none}.sent pre{margin:0;white-space:pre-wrap;font:inherit;color:#b5b5b5}
-footer{border-top:1px solid #333;padding:26px var(--gut) 34px;display:flex;flex-wrap:wrap;gap:4px 26px;color:#b5b5b5;font-size:15px}footer span{flex-basis:100%}footer a{min-height:44px;display:flex;align-items:center}
-@media(min-width:900px){.end{margin-top:170px}.end .sec{padding-top:130px;padding-bottom:120px;display:grid;grid-template-columns:5fr 6fr;gap:8vw}form{margin:0;grid-template-columns:1fr 1fr;gap:34px 28px}form .full{grid-column:1/-1}.end .btn{width:auto}footer span{flex:1}footer{align-items:center}}
+footer{position:relative;background:#151515;border-top:1px solid #333;padding:26px var(--gut) 34px;display:flex;flex-wrap:wrap;gap:4px 26px;color:#b5b5b5;font-size:15px}footer span{flex-basis:100%}footer a{min-height:44px;display:flex;align-items:center}
+@media(min-width:900px){.end .sec{padding-bottom:120px;display:grid;grid-template-columns:5fr 6fr;gap:8vw}form{margin:0;grid-template-columns:1fr 1fr;gap:34px 28px}form .full{grid-column:1/-1}.end .btn{width:auto}footer span{flex:1}footer{align-items:center}}
 </style>
-<div class="end"><section class="sec" id="quote">
-  <div><h2>Tell us about the job.</h2><p class="lede">Or message <a href="https://www.instagram.com/m.a.e_contracting/" target="_blank" rel="noopener">@m.a.e_contracting</a> on Instagram.</p></div>
+<div class="page end" id="contact" hidden><section class="sec">
+  <div><h1>Tell us about the job.</h1><p class="lede">Or message <a href="https://www.instagram.com/m.a.e_contracting/" target="_blank" rel="noopener">@m.a.e_contracting</a> on Instagram.</p></div>
   <form id="form" novalidate>
     <label for="q-name">Name<input type="text" id="q-name" autocomplete="name" enterkeyhint="next"></label>
     <label for="q-phone">Phone<input type="tel" id="q-phone" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
@@ -153,11 +185,10 @@ footer{border-top:1px solid #333;padding:26px var(--gut) 34px;display:flex;flex-
     <label class="full" for="q-msg">About the job<textarea id="q-msg"></textarea></label>
     <div class="full"><button class="btn" type="submit">Write my quote request</button></div>
     <div class="sent full" id="sent" hidden role="status"><strong id="sent-h"></strong><pre id="sent-t"></pre><div><a class="btn" href="https://ig.me/m/m.a.e_contracting" target="_blank" rel="noopener">Open Instagram messages</a></div></div>
-  </form></section>
-  <footer><span>M.A.E Contracting and Development Ltd., Edmonton</span><a href="#work">Work</a><a href="#calculator">Calculator</a><a href="#questions">Questions</a></footer>
-</div>
-</div>
+  </form></section></div>
 </main>
+<div class="band" id="band"><section class="sec"><h2>Tell us about the job.</h2><a class="btn" href="#contact">Get a quote</a></section></div>
+<footer><span>M.A.E Contracting and Development Ltd., Edmonton</span><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact Us</a></footer>
 <script src="app.js"></script>
 </body>
 </html>

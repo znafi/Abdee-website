@@ -6,6 +6,7 @@ Static site, no build step. Live at https://mae-contracting.vercel.app
 | --- | --- |
 | `index.html` | Layout, styles and text |
 | `app.js` | Clips, photos, questions and all behaviour |
+| `media/` | M.A.E's own clips and photos (`-s` files are the small sizes for phones) |
 | `logo.webp` | Logo |
 
 ## Run it locally
@@ -16,17 +17,16 @@ npx serve .
 
 ## Change the content
 
-The lists at the top of `app.js` control the page.
+The site is one page with tabs (`#about`, `#services`, `#projects`, `#contact`). The logo goes home. The lists at the top of `app.js` control what shows.
 
-- **Clips (`STAGES`)**: one row per swipe. To use M.A.E's own footage, put the files in a `video/` folder, set `FROM = 'video/'` and change the file names in each row. Film upright for phones, about 10 seconds each. Compress to 720p MP4 (H.264) and aim for under 3 MB.
-- **Play-through**: on arrival the clips advance by themselves, 4.5 seconds each, once. Change the time in `index.html` (`animation:fill 4.5s`). A swipe or the Next button moves on early.
-- **Clip stills (`STAGES`)**: shown until a clip loads, or if a phone blocks autoplay. They load from Pexels through `PIC`.
-- **Photos (`PHOTOS`)**: Pexels photo ID, title, description. `photo()` builds the address.
-- **Questions (`FAQ`)** and **services (`SERVICES`)**: plain text.
+- **Clips (`STAGES`)**: one row per swipe. To change one, put an MP4 (H.264, upright, under 3 MB) and a still in `media/` and edit the row. A row with `0` for the clip shows its photo with a slow drift.
+- **Play-through**: on arrival the clips advance by themselves, 4.5 seconds each, once. Change the time in `index.html` (`animation:fill 4.5s`).
+- **Photos (`PHOTOS`)**: file name, title, description, crop position. Each needs a 1500 px and an 800 px (`-s`) WebP in `media/`. The first four also show on the home page.
+- **Services (`JOBS`)**, **questions (`FAQ`)** and **quote form choices (`SERVICES`)**: plain text.
 
 ## Before launch
 
-- All footage and photos are free stock from [Pexels](https://www.pexels.com/license/), not M.A.E's jobs. Replace them and remove the sample note under the photos.
-- Confirm the list of towns, the answers in `FAQ`, and add a phone number and email.
+- The landing clip and the snow removal clip are free stock from [Pexels](https://www.pexels.com/license/). Everything else is M.A.E's own work.
+- Confirm the About text, the services, the list of towns and the answers in `FAQ`. Add a phone number and email.
 - The quote form writes a message for the customer to paste into Instagram. It does not send anything by itself.
 - Remove `<meta name="robots" content="noindex">` from `index.html` so Google can list the site.
